@@ -41,8 +41,8 @@ html[data-layout="proton"] body:has(>main) header{border-color:transparent}
 html[data-layout="proton"] body:has(>main)>main{background:var(--bg);border-radius:16px 16px 0 0;margin:0 10px}
 html[data-layout="proton"] body:has(>main) .card{border-color:transparent}
 
-/* Rail and panels on either side: flex, because a hidden panel must not shift the others */
-html[data-l-flex] .main{display:flex}
+/* Rail and panels on either side: flex, because a hidden panel must not shift the others; min-width:0, or many open tabs widen the frame and push the right panel out of the window */
+html[data-l-flex] .main{display:flex;min-width:0}
 html[data-l-flex] .main>.tools{flex:none;width:44px;order:0}
 html[data-l-flex] .main>.files{flex:none;order:2}
 html[data-l-flex] .main>.center{flex:1 1 0;order:5}
