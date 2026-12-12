@@ -1,5 +1,5 @@
 /* The link to Agent Studio (the same file in every Studio app; Rust: agentlink.rs). "Send to Agent Studio": a file,
-   a selection or a text with a task goes to Agent Studio (it is started when it isn't open), Claude works on it there,
+   a selection or a text with a task goes to Agent Studio (it is started when it isn't open), Pavi (Claude or ChatGPT) works on it there,
    and the answer and the files it made come back here as a card in the corner (open, show in Agent Studio, OK).
    AgentLink.init({app, lang(), open(path) → false when the app can't open it (the system then does),
                   actions(result) → [{label, run}],
@@ -11,16 +11,16 @@
   'use strict';
   const invoke = window.__TAURI__ ? window.__TAURI__.core.invoke : null;
   const T = {
-    en: {send: 'Send to Agent Studio', task: 'Task for Claude', taskPh: 'What should Claude do?', edit: 'May create and change files in this folder',
+    en: {send: 'Send to Agent Studio', task: 'Task for Pavi', taskPh: 'What should Pavi do?', edit: 'May create and change files in this folder',
       web: 'May use the internet', go: 'Send', cancel: 'Cancel', file: 'File', sel: 'Selection ({n} characters)', text: 'Text ({n} characters)',
       own: 'Own task', closed: 'Agent Studio is not open — it will be started.', noApp: 'Only in the app (not in the browser).',
-      waiting: 'Waiting for Agent Studio …', running: 'Claude is working …', needsYou: 'Needs you in Agent Studio', done: 'Done',
+      waiting: 'Waiting for Agent Studio …', running: 'Pavi is working …', needsYou: 'Needs you in Agent Studio', done: 'Done',
       failed: 'Did not work', stopped: 'Stopped', declined: 'Not started', open: 'Open', inAgent: 'In Agent Studio', ok: 'OK', more: 'More',
       sent: 'Sent to Agent Studio', newFiles: 'New / changed files'},
-    de: {send: 'An Agent Studio senden', task: 'Auftrag für Claude', taskPh: 'Was soll Claude tun?', edit: 'Darf in diesem Ordner Dateien anlegen und ändern',
+    de: {send: 'An Agent Studio senden', task: 'Auftrag für Pavi', taskPh: 'Was soll Pavi tun?', edit: 'Darf in diesem Ordner Dateien anlegen und ändern',
       web: 'Darf ins Internet', go: 'Senden', cancel: 'Abbrechen', file: 'Datei', sel: 'Auswahl ({n} Zeichen)', text: 'Text ({n} Zeichen)',
       own: 'Eigener Auftrag', closed: 'Agent Studio ist nicht offen — es wird gestartet.', noApp: 'Nur in der App (nicht im Browser).',
-      waiting: 'Wartet auf Agent Studio …', running: 'Claude arbeitet …', needsYou: 'Braucht dich in Agent Studio', done: 'Fertig',
+      waiting: 'Wartet auf Agent Studio …', running: 'Pavi arbeitet …', needsYou: 'Braucht dich in Agent Studio', done: 'Fertig',
       failed: 'Hat nicht geklappt', stopped: 'Angehalten', declined: 'Nicht gestartet', open: 'Öffnen', inAgent: 'In Agent Studio', ok: 'OK', more: 'Mehr',
       sent: 'An Agent Studio gesendet', newFiles: 'Neue / geänderte Dateien'}
   };

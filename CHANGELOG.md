@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+- Knowunity design: **its own app icon with Pavi**, the new mascot of the Studio AI (a round blue glow ball with big eyes,
+  a waving arm and a star on its antenna) on the lilac tile, with the app's letters as a white badge — in the Dock /
+  taskbar; in the window Pavi peeks out of the big logo tile (applogo.js, the same in every app).
+- The AI is called **Pavi** everywhere: "Send to Agent Studio" now asks for a task for Pavi (agentlink.js).
+
 ## 1.21.0 — 2026-12-12
 - New: **the layouts are now really built differently**, not just other corners: **Modern** has one bar for menu and
   options and the tools as a dock below the work area; **CLI** puts the menu as a status line at the bottom (like tmux)
