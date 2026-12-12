@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.21.0 — 2026-12-12
 - New: **the layouts are now really built differently**, not just other corners: **Modern** has one bar for menu and
   options and the tools as a dock below the work area; **CLI** puts the menu as a status line at the bottom (like tmux)
   and starts the options bar with a prompt; **Focus** has one slim bar and the tool rail waits at the left edge until you
