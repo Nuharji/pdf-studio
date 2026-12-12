@@ -12,18 +12,21 @@ use serde_json::{Map, Value};
 use std::path::{Path, PathBuf};
 use tauri::{AppHandle, Manager};
 
-const THEMES: [&str; 16] = ["dark", "light", "github", "github-dark", "cli", "cli-amber", "cli-cyan", "cli-magenta", "cli-white", "midnight", "dusk", "graphite", "contrast", "sand", "rose", "proton"];
+const THEMES: [&str; 17] = ["dark", "light", "github", "github-dark", "cli", "cli-amber", "cli-cyan", "cli-magenta", "cli-white", "midnight", "dusk", "graphite", "contrast", "sand", "rose", "proton", "knowunity"];
 const LANGS: [&str; 3] = ["auto", "en", "de"];
-const LAYOUTS: [&str; 8] = ["adobe", "custom", "modern", "cli", "focus", "mirror", "room", "proton"];
+const LAYOUTS: [&str; 9] = ["adobe", "custom", "modern", "cli", "focus", "mirror", "room", "proton", "knowunity"];
 
 /// The options of the layout "custom": only known options with valid values.
 fn custom_layout_ok(o: &Map<String, Value>) -> bool {
     o.iter().all(|(k, v)| {
         let allowed: &[&str] = match k.as_str() {
+            "menu" => &["top", "bottom", "side", "pill"],
+            "bars" => &["split", "merged"],
+            "opt" => &["top", "bottom"],
             "dock" => &["right", "left"],
-            "tools" => &["left", "right"],
+            "tools" => &["left", "right", "bottom", "float"],
             "density" => &["compact", "normal", "comfortable"],
-            "corners" => &["theme", "sharp", "medium", "round"],
+            "corners" => &["theme", "sharp", "medium", "round", "pill"],
             "float" => &["off", "on"],
             "status" => &["on", "off"],
             "font" => &["theme", "mono"],
@@ -170,6 +173,13 @@ mod tests {
         // Proton (theme and layout)
         let c = merge(Map::new(), json!({"theme": "proton", "layout": "proton", "apps": {"ml": {"theme": "proton", "layout": "proton"}}}).as_object().unwrap());
         assert_eq!(Value::Object(c), json!({"theme": "proton", "layout": "proton", "apps": {"ml": {"theme": "proton", "layout": "proton"}}}));
+        // Knowunity (theme and layout) and the window structure options of „Eigenes“
+        let c = merge(Map::new(), json!({"theme": "knowunity", "layout": "knowunity", "apps": {"pl": {"theme": "knowunity", "layout": "knowunity"}}}).as_object().unwrap());
+        assert_eq!(Value::Object(c), json!({"theme": "knowunity", "layout": "knowunity", "apps": {"pl": {"theme": "knowunity", "layout": "knowunity"}}}));
+        let lc = json!({"menu": "side", "bars": "merged", "opt": "bottom", "tools": "float", "corners": "pill"});
+        let c = merge(Map::new(), json!({"layout": "custom", "layoutCustom": lc}).as_object().unwrap());
+        assert_eq!(c.get("layoutCustom"), Some(&lc));
+        assert!(merge(Map::new(), json!({"layoutCustom": {"menu": "middle"}}).as_object().unwrap()).get("layoutCustom").is_none());
         // 3D (Beta)
         let c = merge(Map::new(), json!({"layout": "room", "apps": {"ag": {"layout": "room"}}}).as_object().unwrap());
         assert_eq!(Value::Object(c), json!({"layout": "room", "apps": {"ag": {"layout": "room"}}}));

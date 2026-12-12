@@ -23,6 +23,8 @@
     contrast: {tile: ['#000', '#000'], fg: '#fff', ring: '--accent'},
     // Proton: the violet fade of the Proton apps, white card and letters
     proton: {tile: ['#9b85ff', '#4a2ad8'], fg: '#fff'},
+    // Knowunity: the lilac of the Knowunity app fading into a deep violet, white letters
+    knowunity: {tile: ['#a993f0', '#5b3fc4'], fg: '#fff'},
     cli: CLI, 'cli-amber': CLI, 'cli-cyan': CLI, 'cli-magenta': CLI, 'cli-white': CLI
   };
   const MONO = 'ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace';
